@@ -1,0 +1,58 @@
+{
+  "Meta": {
+    "title": "TURISMAP · Food Route La Paz & El Alto",
+    "description": "Food and travel guide with an interactive map of La Paz and El Alto."
+  },
+  "Home": {
+    "title": "Food Route · La Paz & El Alto",
+    "description": "Find where to eat and drink like a local."
+  },
+  "Explorer": {
+    "search": "Search places",
+    "filters": "Search and filters",
+    "categories": "Categories",
+    "mapLabel": "Places map",
+    "results": "{count, plural, one {# place} other {# places}}",
+    "viewList": "View list",
+    "viewMap": "View map",
+    "viewPlace": "View details",
+    "directions": "Get directions",
+    "showOnMap": "Show {name} on the map",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "myLocation": "My location",
+    "resetView": "Reset view",
+    "locationDenied": "We couldn't get your location. You can keep exploring the map.",
+    "nonePublished": "No places are published yet. Check back soon.",
+    "noResults": "No places match that search and those categories.",
+    "clearFilters": "Clear filters"
+  },
+  "Place": {
+    "back": "Back to the map",
+    "hours": "Opening hours",
+    "hoursClosed": "Closed",
+    "location": "Location",
+    "contact": "Contact",
+    "directions": "Get directions with Google Maps",
+    "photoCredit": "Photo: {credit}",
+    "days": {
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday"
+    }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "This place is no longer published or the link has changed.",
+    "back": "Back to the map"
+  },
+  "Language": {
+    "label": "Language",
+    "es": "Español",
+    "en": "English"
+  }
+}

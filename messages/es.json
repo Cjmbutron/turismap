@@ -1,0 +1,58 @@
+{
+  "Meta": {
+    "title": "TURISMAP · Ruta Gastronómica La Paz y El Alto",
+    "description": "Guía gastronómica y turística con mapa interactivo de La Paz y El Alto."
+  },
+  "Home": {
+    "title": "Ruta Gastronómica · La Paz y El Alto",
+    "description": "Descubre dónde comer y beber como en casa de los paceños."
+  },
+  "Explorer": {
+    "search": "Buscar establecimientos",
+    "filters": "Búsqueda y filtros",
+    "categories": "Categorías",
+    "mapLabel": "Mapa de establecimientos",
+    "results": "{count, plural, one {# lugar} other {# lugares}}",
+    "viewList": "Ver lista",
+    "viewMap": "Ver mapa",
+    "viewPlace": "Ver ficha",
+    "directions": "Cómo llegar",
+    "showOnMap": "Ver {name} en el mapa",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "myLocation": "Mi ubicación",
+    "resetView": "Restablecer vista",
+    "locationDenied": "No pudimos obtener tu ubicación. Puedes seguir explorando el mapa.",
+    "nonePublished": "Aún no hay lugares publicados. Vuelve pronto.",
+    "noResults": "No hay lugares con esa búsqueda y esas categorías.",
+    "clearFilters": "Quitar filtros"
+  },
+  "Place": {
+    "back": "Volver al mapa",
+    "hours": "Horarios",
+    "hoursClosed": "Cerrado",
+    "location": "Ubicación",
+    "contact": "Contacto",
+    "directions": "Cómo llegar con Google Maps",
+    "photoCredit": "Foto: {credit}",
+    "days": {
+      "mon": "Lunes",
+      "tue": "Martes",
+      "wed": "Miércoles",
+      "thu": "Jueves",
+      "fri": "Viernes",
+      "sat": "Sábado",
+      "sun": "Domingo"
+    }
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "text": "Este lugar ya no está publicado o el enlace cambió.",
+    "back": "Volver al mapa"
+  },
+  "Language": {
+    "label": "Idioma",
+    "es": "Español",
+    "en": "English"
+  }
+}
