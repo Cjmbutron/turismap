@@ -81,7 +81,7 @@ export default function Explorer({ places, categories }: Props) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-      <section className="flex flex-col gap-3 p-4 md:w-[380px] md:flex-none md:overflow-y-auto" aria-label={t("filters")}>
+      <section className="flex flex-col gap-3 p-4 md:w-[380px] md:flex-none md:overflow-y-auto [&>*]:shrink-0" aria-label={t("filters")}>
         <input
           type="search"
           value={query}
