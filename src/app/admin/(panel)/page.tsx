@@ -25,9 +25,11 @@ export default async function Dashboard() {
       <h1 className="mb-4 text-xl font-extrabold">Resumen</h1>
       <ul className="grid gap-3 sm:grid-cols-3">
         {cards.map(([label, n]) => (
-          <li key={label} className="rounded-xl border border-line bg-white p-4">
-            <div className="text-3xl font-extrabold">{n}</div>
-            <div className="text-sm text-muted">{label}</div>
+          <li key={label}>
+            <a href={label === "Publicados" ? "/admin/lugares" : "/admin/pendientes"} className="block rounded-xl border border-line bg-white p-4 text-ink no-underline">
+              <div className="text-3xl font-extrabold">{n}</div>
+              <div className="text-sm text-muted">{label}</div>
+            </a>
           </li>
         ))}
       </ul>

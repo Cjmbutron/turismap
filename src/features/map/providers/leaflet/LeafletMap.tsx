@@ -9,6 +9,9 @@ import "leaflet.markercluster/dist/MarkerCluster.Default.css";
 import { iconPath } from "../../icons";
 import { DEFAULT_CENTER, DEFAULT_ZOOM, mapConfig, type MapMarker, type MapViewProps } from "../../types";
 
+// Más lejos que esto del centro de La Paz, no tiene sentido centrar el mapa en el visitante
+const FAR_METERS = 60_000;
+
 const pinIcon = (m: MapMarker, selected: boolean) =>
   L.divIcon({
     className: "tm-pin-wrap",
@@ -17,14 +20,15 @@ const pinIcon = (m: MapMarker, selected: boolean) =>
     html: `<span class="tm-pin${selected ? " tm-pin-selected" : ""}" style="background:${m.color}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${iconPath(m.icon)}"/></svg></span>`,
   });
 
-export default function LeafletMap({ markers, selectedId, onSelect, onLocationError, ref }: MapViewProps) {
+export default function LeafletMap({ markers, selectedId, onSelect, onLocationStatus, ref }: MapViewProps) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const cluster = useRef<L.MarkerClusterGroup | null>(null);
   const byId = useRef(new Map<string, { marker: L.Marker; data: MapMarker }>());
   const me = useRef<L.CircleMarker | null>(null);
-  const latest = useRef({ markers, selectedId, onSelect, onLocationError });
-  latest.current = { markers, selectedId, onSelect, onLocationError };
+  const latest = useRef({ markers, selectedId, onSelect, onLocationStatus });
+  latest.current = { markers, selectedId, onSelect, onLocationStatus };
+  const accuracy = useRef<L.Circle | null>(null);
 
   const fit = (animate: boolean) => {
     const m = map.current;
@@ -39,7 +43,10 @@ export default function LeafletMap({ markers, selectedId, onSelect, onLocationEr
     zoomIn: () => map.current?.zoomIn(),
     zoomOut: () => map.current?.zoomOut(),
     reset: () => fit(true),
-    locate: () => map.current?.locate({ setView: true, maxZoom: 16, timeout: 10000 }),
+    locate: () => {
+      latest.current.onLocationStatus?.("searching");
+      map.current?.locate({ setView: false, enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
+    },
   }));
 
   // Crear el mapa una sola vez
@@ -52,10 +59,23 @@ export default function LeafletMap({ markers, selectedId, onSelect, onLocationEr
     m.addLayer(group as unknown as L.Layer);
     m.on("click", () => latest.current.onSelect(null));
     m.on("locationfound", (e: L.LocationEvent) => {
+      // Visitante lejos de La Paz y El Alto (p. ej. planificando desde otro país): no alejar el mapa
+      if (e.latlng.distanceTo(L.latLng(DEFAULT_CENTER)) > FAR_METERS) {
+        latest.current.onLocationStatus?.("far");
+        fit(true);
+        return;
+      }
       me.current?.remove();
-      me.current = L.circleMarker(e.latlng, { radius: 8, color: "#fff", weight: 3, fillColor: "#2563eb", fillOpacity: 1 }).addTo(m);
+      accuracy.current?.remove();
+      accuracy.current = L.circle(e.latlng, { radius: e.accuracy, weight: 1, color: "#2563eb", fillColor: "#2563eb", fillOpacity: 0.12, interactive: false }).addTo(m);
+      me.current = L.circleMarker(e.latlng, { radius: 8, color: "#fff", weight: 3, fillColor: "#2563eb", fillOpacity: 1, interactive: false }).addTo(m);
+      m.flyToBounds(accuracy.current.getBounds().pad(0.4), { maxZoom: 16, duration: 0.8 });
+      latest.current.onLocationStatus?.("found");
     });
-    m.on("locationerror", () => latest.current.onLocationError?.());
+    m.on("locationerror", (e: L.ErrorEvent) => {
+      // code 1 = permiso denegado; 2 = posición no disponible; 3 = tiempo agotado
+      latest.current.onLocationStatus?.(e.code === 1 ? "denied" : "unavailable");
+    });
     map.current = m;
     cluster.current = group;
     return () => {

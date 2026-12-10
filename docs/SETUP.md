@@ -75,3 +75,11 @@ select id, 'admin' from auth.users where email = 'TU_CORREO';
 ```
 
 3. Entra en `/admin/login`. Sin sesión, `/admin` redirige al login; con sesión pero sin fila en `administrators`, se cierra la sesión y se muestra "sin permisos".
+
+## Fotos de los establecimientos
+
+1. Ejecuta también `supabase/migrations/0004_storage_delete_staff.sql` (permite a los editores borrar fotos).
+2. En el panel: `Establecimientos → (lugar) → Fotos`. Se pueden subir varias a la vez (JPG, PNG o WebP).
+3. El navegador reduce cada foto a 1600 px y la convierte a WebP antes de subirla (el límite del almacenamiento es 5 MB).
+4. La primera foto es la principal; se puede cambiar y reordenar. Escribe el texto alternativo en español e inglés (accesibilidad) y el crédito.
+5. Las fotos solo se pueden subir a un lugar ya guardado.

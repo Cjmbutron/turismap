@@ -22,10 +22,15 @@
     "zoomOut": "Zoom out",
     "myLocation": "My location",
     "resetView": "Reset view",
-    "locationDenied": "We couldn't get your location. You can keep exploring the map.",
+    "locationDenied": "We couldn't access your location. To use it, allow location access in your browser. You can keep exploring the map.",
     "nonePublished": "No places are published yet. Check back soon.",
     "noResults": "No places match that search and those categories.",
-    "clearFilters": "Clear filters"
+    "clearFilters": "Clear filters",
+    "locationUnavailable": "We couldn't determine your location. Please try again in a few seconds.",
+    "locationFar": "You seem to be far from La Paz and El Alto. Showing you the city map.",
+    "locating": "Finding your location…",
+    "locationFound": "Your location is shown on the map.",
+    "dismiss": "Dismiss message"
   },
   "Place": {
     "back": "Back to the map",

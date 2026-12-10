@@ -4,11 +4,9 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireStaff } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { slugify } from "@/lib/slug";
 import { DAYS, type FormState } from "./types";
 import type { OpeningHours } from "@/features/establishments/types";
-
-const slugify = (s: string) =>
-  s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
 const txt = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const orNull = (s: string) => (s === "" ? null : s);

@@ -18,3 +18,10 @@ export async function requireStaff(): Promise<Staff> {
   if (!staff) redirect("/admin/login?error=forbidden");
   return staff;
 }
+
+// Solo administradores (los editores no gestionan categorías ni usuarios)
+export async function requireAdmin(): Promise<Staff> {
+  const staff = await requireStaff();
+  if (staff.role !== "admin") redirect("/admin");
+  return staff;
+}

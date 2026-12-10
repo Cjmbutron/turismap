@@ -33,7 +33,8 @@ export default async function HomePage({ params }: Props) {
                 key={l}
                 href="/"
                 locale={l}
-                aria-label={tl(l)}
+                aria-label={`${l.toUpperCase()}, ${tl(l)}`}
+                lang={l}
                 aria-current={l === locale ? "true" : undefined}
                 className={`flex h-11 min-w-11 items-center justify-center px-3 text-sm font-bold no-underline ${
                   l === locale ? "bg-ink text-white" : "bg-white text-ink"
@@ -47,7 +48,9 @@ export default async function HomePage({ params }: Props) {
         <h1 className="text-xl font-extrabold leading-tight">{t("title")}</h1>
         <p className="text-sm text-muted">{t("description")}</p>
       </header>
-      <Explorer places={places} categories={categories} />
+      <main className="flex min-h-0 flex-1 flex-col">
+        <Explorer places={places} categories={categories} />
+      </main>
     </div>
   );
 }

@@ -22,10 +22,15 @@
     "zoomOut": "Alejar",
     "myLocation": "Mi ubicación",
     "resetView": "Restablecer vista",
-    "locationDenied": "No pudimos obtener tu ubicación. Puedes seguir explorando el mapa.",
+    "locationDenied": "No pudimos acceder a tu ubicación. Si quieres usarla, activa el permiso de ubicación en tu navegador. Puedes seguir explorando el mapa.",
     "nonePublished": "Aún no hay lugares publicados. Vuelve pronto.",
     "noResults": "No hay lugares con esa búsqueda y esas categorías.",
-    "clearFilters": "Quitar filtros"
+    "clearFilters": "Quitar filtros",
+    "locationUnavailable": "No pudimos determinar tu ubicación. Inténtalo de nuevo en unos segundos.",
+    "locationFar": "Parece que estás lejos de La Paz y El Alto. Te mostramos el mapa de la ciudad.",
+    "locating": "Buscando tu ubicación…",
+    "locationFound": "Ubicación encontrada en el mapa.",
+    "dismiss": "Cerrar aviso"
   },
   "Place": {
     "back": "Volver al mapa",

@@ -36,3 +36,6 @@ body {
 .leaflet-container { font-family: inherit; }
 .leaflet-marker-icon:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; border-radius: 9999px; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+
+/* Atribución del mapa: contraste suficiente y subrayada (WCAG 1.4.1 y 1.4.3) */
+.leaflet-container .leaflet-control-attribution a { color: #005b82; text-decoration: underline; }
